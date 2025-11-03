@@ -1,0 +1,61 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() 
+{
+    string name;
+    int age;
+    float hemoglobin, sugar, bpSys, bpDia;
+
+    cout << "==== Automated Diagnostic System ====\n";
+
+    // Collect patient info
+    cout << "Enter Patient Name: ";
+    getline(cin, name);
+    cout << "Enter Age: ";
+    cin >> age;
+
+    // Collect lab data
+    cout << "\nEnter Hemoglobin Level (g/dL): ";
+    cin >> hemoglobin;
+    cout << "Enter Fasting Sugar Level (mg/dL): ";
+    cin >> sugar;
+    cout << "Enter Blood Pressure (Systolic): ";
+    cin >> bpSys;
+    cout << "Enter Blood Pressure (Diastolic): ";
+    cin >> bpDia;
+
+    cout << "\n---- Diagnostic Report ----\n";
+
+    // Analysis & Diagnosis
+    if (hemoglobin < 12) {
+        cout << "- Possible Anemia detected (Low Hemoglobin)\n";
+    } else {
+        cout << "- Hemoglobin Level: Normal\n";
+    }
+
+    if (sugar >= 126) {
+        cout << "- High Sugar Level: Possible Diabetes\n";
+    } else if (sugar >= 100) {
+        cout << "- Borderline Sugar: Risk of Pre-Diabetes\n";
+    } else {
+        cout << "- Sugar Level: Normal\n";
+    }
+
+    if (bpSys > 140 || bpDia > 90) {
+        cout << "- High Blood Pressure: Hypertension suspected\n";
+    } else if (bpSys < 90 || bpDia < 60) {
+        cout << "- Low Blood Pressure detected\n";
+    } else {
+        cout << "- Blood Pressure: Normal\n";
+    }
+
+    cout << "\nRecommendations:\n";
+    cout << "- Consult a doctor for detailed medical evaluation if any abnormal values detected.\n";
+    cout << "- Maintain a healthy diet, exercise, and regular medical checkups.\n";
+
+    cout << "\n======================================\n";
+
+    return 0;
+}
